@@ -1,0 +1,19 @@
+# Entorno virtual
+venv/
+*.pyc
+__pycache__/
+.env
+
+# Configuración de Django
+*.sqlite3
+db.sqlite3
+/media/
+*.log
+
+# Archivos del sistema
+.DS_Store
+.idea/
+.vscode/
+
+proyecto_adso/serviceAccountKey.jsonproyecto_adso/serviceAccountKey.json
+proyecto_adso/serviceAccountKey.json

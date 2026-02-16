@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Tareas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .top-bar {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .btn-create {
+            background-color: #4CAF50;
+        }
+
+        .btn-edit {
+            background-color: #2196F3;
+        }
+
+        .btn-delete {
+            background-color: #f44336;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #333;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .actions a {
+            margin: 0 5px;
+        }
+
+        .empty {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Mis Tareas</h2>
+
+<div class="top-bar">
+    <a href="{% url 'crear_tarea' %}" class="btn btn-create">+ Nueva Tarea</a>
+</div>
+
+{% if tareas %}
+<table>
+    <tr>
+        <th>Título</th>
+        <th>Descripción</th> 
+        <th>Estado</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for tarea in tareas %}
+    <tr>
+        <td>{{ tarea.titulo }}</td>
+        <td>{{ tarea.descripcion }}</td>
+        <td>{{ tarea.estado }}</td>
+        <td class="actions">
+            <a href="{% url 'editar_tarea' tarea.id %}" class="btn btn-edit">Editar</a>
+            <a href="{% url 'eliminar_tarea' tarea.id %}" class="btn btn-delete">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+    <p class="empty">No tienes tareas registradas.</p>
+{% endif %}
+
+</body>
+</html>
